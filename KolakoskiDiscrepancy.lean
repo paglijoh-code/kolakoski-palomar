@@ -1,0 +1,12 @@
+module
+
+public import KolakoskiDiscrepancy.Statement
+public import KolakoskiDiscrepancy.Words
+public import KolakoskiDiscrepancy.Sequence
+public import KolakoskiDiscrepancy.Complexity
+public import KolakoskiDiscrepancy.System
+public import KolakoskiDiscrepancy.Code
+public import KolakoskiDiscrepancy.Transfer
+public import KolakoskiDiscrepancy.Rate
+public import KolakoskiDiscrepancy.Height
+public import KolakoskiDiscrepancy.Main

@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The discrepancy of the Kolakoski sequence is unbounded"
+  description: >-
+    The Kolakoski sequence 1, 2, 2, 1, 1, 2, 1, 2, 2, 1, ... is the sequence over {1, 2} that begins
+    with 1 and is its own sequence of run lengths. Let D(n) be the number of 2s minus the number of 1s
+    among its first n terms. This project proves that D is unbounded, with an explicit rate: for every
+    N >= 2, the maximum minus the minimum of D on {0, ..., N} is greater than log2(log2(N)) / 6150. It
+    also proves that the definition used determines exactly one sequence. The proof is elementary. It
+    uses the formula (3n + D(n))/2 for the end of the n-th run, a code that recovers a position from
+    values of D along its iterated images, a bound on the number of factors of each length, and an
+    average over scales. The result is about the range of D: it does not say that D is unbounded in
+    both directions, and it says nothing about the frequency of the letter 1. Discovery, paper and Lean
+    files were made with AI tools, directed by the author. No person has checked the proof line by line.
+  authors:
+    - "Johnny Paglino"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Johnny Paglino"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["68R15", "11B83", "11K38"]
+
+sources:
+  - title: "The discrepancy of the Kolakoski sequence is unbounded"
+    authors:
+      - "Johnny Paglino"
+    id: "hexagon:2612.09294"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Main theorem, part (b), and its last sentence. The author's ORCID is 0009-0004-6768-9612. The
+      author of the paper is also the author of this formalization.
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "hexagon:2612.05053"
+    relationship: "independent"
+    note: >-
+      C. Liu and C. Liu, Local discrepancy and divergent interval moments in the classical Kolakoski
+      sequence, preprint dated 20 December 2026. It proves that D is unbounded by way of stronger
+      statements about local differences, states no lower bound in terms of N, and reports its own Lean
+      proofs. Nothing from it is used here.
+
+status:
+  scope: >-
+    Formalized with full proofs: existence and uniqueness of the sequence, the rate (part (b) of the
+    main theorem) and unboundedness, with every lemma of the paper that they need. Part (a) of the main
+    theorem is proved in the library in an abstract form (Kolakoski.Internal.RG.Sys.range_note) and is
+    not a compared statement. Not formalized: the remark on a proof without the bound on the number of
+    factors.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents wrote the Lean files from the written proof and checked them with Lean 4.36.0 and
+        Mathlib v4.36.0. The original development was written in December 2026. A later session moved
+        the part needed here to Lean's module system and wrote the statement file, the proof that the
+        definition determines the sequence, and the documentation.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "one local computer for the Lean checks"
+      prompting_notes: >-
+        The agents were asked to formalize the published statement with its constants, without sorry,
+        native_decide or added axioms.
+  spend_usd: "subscription-based"
+  notes: >-
+    The result was discovered with AI research tools, directed by the author. The text of the paper was
+    written mainly by AI tools. The Lean files and this metadata were written by AI tools. The author
+    chose the goals and is responsible for the publication.
+
+fidelity:
+  divergences: >-
+    Terms, positions and runs are numbered from 0 here and from 1 in the paper; D(n) is the same number.
+    The range W(N) is not defined as a maximum minus a minimum: the statement says that there are p, q
+    at most N with log2(log2(N)) < 6150 (D(p) - D(q)), which is equivalent. The existence and uniqueness
+    theorem is not in the paper. No other divergences are known.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (Anthropic), a separate session"
+  notes: >-
+    A separate AI session compared the definitions and statements of Challenge.lean, and this metadata,
+    with the paper, and found no difference beyond those listed under fidelity. It did not read the Lean
+    proofs line by line.
+    No person has checked the proof line by line, and there has been no peer review. AI systems refereed
+    the written proof before the formalization; the author has read the abstract and the overview of the
+    argument and relies on the formal proof for the details.
+
+alignment:
+  namespace: "Kolakoski"
+  statements:
+    - source: "Section 1, definition of the sequence"
+      lean: "Kolakoski.existsUnique_isKolakoski"
+      module: "Solution"
+      status: "proved"
+      note: "Not a theorem of the paper. It shows that the definition IsKolakoski determines one sequence."
+    - source: "Main theorem, part (b)"
+      lean: "Kolakoski.K_rate"
+      module: "Solution"
+      status: "proved"
+      note: "Same constant and same range of N. The range W(N) is written with two witnesses p and q."
+    - source: "Main theorem, last sentence"
+      lean: "Kolakoski.D_unbounded"
+      module: "Solution"
+      status: "proved"
+      note: "Unboundedness of |D|. It does not claim that D is unbounded in both directions."
+
+acknowledgements: >-
+  The project uses Lean 4 and Mathlib. The layout and the check scripts come from the Palomar template.
